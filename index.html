@@ -125,7 +125,7 @@
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-            Tu éxito empieza con <span class="text-blue-200"> Contigo.</span>
+            Tu éxito empieza con <span class="text-blue-200">buenas cuentas.</span>
           </h1>
 
           <p class="mt-4 text-blue-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -166,7 +166,7 @@
 
         <!-- Columna derecha: Tarjeta interactiva con tu Personaje Real -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-slate-900 border border-white/20">
+          <div class="relative w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl text-slate-900 border border-white/20">
             <!-- Globo de diálogo amigable -->
             <div class="bg-slate-100 border border-slate-200/80 rounded-2xl px-4 py-3 text-center mb-4 relative">
               <p id="mascotGreeting" class="text-xs sm:text-sm font-bold text-navy">
@@ -177,14 +177,14 @@
 
             <!-- Contenedor de la Mascota Real (mascota.png) -->
             <div class="flex flex-col items-center">
-              <div class="relative flex items-center justify-center min-h-[208px] w-full select-none" oncontextmenu="return false;">
+              <div class="relative flex items-center justify-center min-h-[270px] sm:min-h-[320px] w-full select-none" oncontextmenu="return false;">
                 <img
                   id="mascotImg"
                   src="mascota.png"
                   alt="Mascota Vera Espinosa Despacho Contable"
                   draggable="false"
                   oncontextmenu="return false;"
-                  class="w-48 h-48 sm:w-52 sm:h-52 object-contain animate-float select-none pointer-events-none drop-shadow-[0_14px_18px_rgba(15,33,103,0.22)]"
+                  class="w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 object-contain animate-float select-none pointer-events-none drop-shadow-[0_16px_22px_rgba(15,33,103,0.24)]"
                   onerror="this.classList.add('hidden'); const fb = document.getElementById('mascotFallback'); if (fb) fb.classList.remove('hidden');"
                 />
                 <!-- Respaldo discreto si mascota.png aún no está en la carpeta de GitHub -->
@@ -737,10 +737,10 @@
   ========================================================= -->
   <script>
     // -----------------------------------------------------------
-    // CONFIGURACIÓN PRINCIPAL (PEGA AQUÍ TU URL DE APPS SCRIPT)
+    // CONFIGURACIÓN PRINCIPAL (URL DE APPS SCRIPT YA CONECTADA)
     // -----------------------------------------------------------
     const WHATSAPP_NUMBER = '522297345694';
-    const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbwef_7_YeldykD9bt1g3PW87okZ-VhIbkOLxNp9FjFlLW1GackB5-VmndTeR466ZB4D/exec;
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwef_7_YeldykD9bt1g3PW87okZ-VhIbkOLxNp9FjFlLW1GackB5-VmndTeR466ZB4D/exec';
 
     // Horarios reales disponibles (Lunes a Viernes · sesiones de 1 hora)
     const BASE_SLOTS = [
@@ -758,20 +758,31 @@
     let selectedTime = null;
     let ivaMode = 'add';
 
-    // Respaldo seguro para la mascota si la imagen falló antes de que el DOM terminara de cargar
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    // Inicialización segura (funciona aunque el DOM ya haya terminado de cargar)
+    function initPage() {
+      try {
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      const mascotImg = document.getElementById('mascotImg');
-      const mascotFallback = document.getElementById('mascotFallback');
-      if (mascotImg && mascotFallback && (mascotImg.classList.contains('hidden') || (mascotImg.complete && mascotImg.naturalWidth === 0))) {
-        mascotImg.classList.add('hidden');
-        mascotFallback.classList.remove('hidden');
+        const mascotImg = document.getElementById('mascotImg');
+        const mascotFallback = document.getElementById('mascotFallback');
+        if (mascotImg && mascotFallback && (mascotImg.classList.contains('hidden') || (mascotImg.complete && mascotImg.naturalWidth === 0))) {
+          mascotImg.classList.add('hidden');
+          mascotFallback.classList.remove('hidden');
+        }
+
+        initCalendar();
+        setupFormListeners();
+      } catch (err) {
+        console.error('Error al inicializar la página:', err);
       }
+    }
 
-      initCalendar();
-      setupFormListeners();
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
 
     // -----------------------------------------------------------
     // 1. CALENDARIO DETERMINÍSTICO (LUN-VIE) CON EFECTO DE ESCASEZ
