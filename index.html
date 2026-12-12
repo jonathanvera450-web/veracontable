@@ -788,22 +788,26 @@
     // 1. CALENDARIO DETERMINÍSTICO (LUN-VIE) CON EFECTO DE ESCASEZ
     // -----------------------------------------------------------
     function getAvailableSlotsForDate(dateKey) {
-      let hash = 0;
+      let hash = 2166136261;
       for (let i = 0; i < dateKey.length; i++) {
-        hash = ((hash << 5) - hash) + dateKey.charCodeAt(i);
-        hash |= 0;
+        hash ^= dateKey.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
       }
-      const absHash = Math.abs(hash);
+      let seed = hash >>> 0;
       // Deja 2 o 3 horarios disponibles al azar (consistente por fecha)
-      const numAvailable = (absHash % 2 === 0) ? 2 : 3;
-      const openIndices = new Set();
+      const numAvailable = (seed % 2 === 0) ? 2 : 3;
 
-      let seed = absHash;
-      while (openIndices.size < numAvailable) {
-        openIndices.add(seed % BASE_SLOTS.length);
-        seed = Math.floor(seed / 3) + 7;
+      // Mezcla determinística (Fisher-Yates) de los índices: imposible que se cicle
+      const indices = BASE_SLOTS.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        const temp = indices[i];
+        indices[i] = indices[j];
+        indices[j] = temp;
       }
-      return openIndices;
+
+      return new Set(indices.slice(0, numAvailable));
     }
 
     function formatDateKey(date) {
