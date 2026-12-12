@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vera Espinosa | Despacho Contable — Agenda tu Asesoría Inicial</title>
+  <meta name="description" content="Despacho Contable Vera Espinosa. Asesorías, Contabilidad, Finanzas y Negocios en todo México. Agenda tu Asesoría Inicial 1 a 1 de 1 hora." />
+
+  <!-- Fuente moderna y legible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F2167',
+            navyDark: '#091544',
+            navyLight: '#1E3A8A',
+            muted: '#64748B',
+            whatsapp: '#25D366',
+            whatsappDark: '#1EBE5D',
+          },
+          boxShadow: {
+            card: '0 20px 45px -15px rgba(15, 33, 103, 0.14)',
+            soft: '0 10px 30px -10px rgba(15, 33, 103, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animación flotante suave para tu personaje */
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatMascot 3.8s ease-in-out infinite;
+    }
+
+    /* Ocultar barra de scroll horizontal en el selector de días */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transición suave para acordeón de dudas */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-navy selection:text-white">
+
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo Vera Espinosa -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Isotipo geométrico V en SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <polygon points="15,15 52,54 52,15 82,15 82,86 45,86 15,55" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold text-navy tracking-tight">Vera Espinosa</span>
+          <span class="block text-[11px] sm:text-xs font-medium text-muted tracking-wide">Despacho contable</span>
+        </div>
+      </a>
+
+      <!-- Enlaces rápidos (escritorio) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#servicios" class="hover:text-navy transition-colors">Qué hacemos</a>
+        <a href="#agenda" class="hover:text-navy transition-colors">Agendar cita</a>
+        <a href="#calculadora" class="hover:text-navy transition-colors">Calculadora fiscal</a>
+        <a href="#dudas" class="hover:text-navy transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Botón CTA superior -->
+      <a href="#agenda" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-navy hover:bg-navyDark text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+        <span>Agendar Asesoría</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECCIÓN HERO (PORTADA CON TU PERSONAJE)
+  ========================================================= -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-navyDark via-navy to-navyLight text-white">
+    <!-- Detalles geométricos sutiles de fondo -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Columna izquierda: Propuesta de valor -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-100 text-xs font-bold tracking-wide mb-5">
+            <span class="w-2 h-2 rounded-full bg-whatsapp animate-pulse"></span>
+            Asesorías, Contabilidad, Finanzas y Negocios · Todo México
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+            Tu éxito empieza con <span class="text-blue-200"> Contigo.</span>
+          </h1>
+
+          <p class="mt-4 text-blue-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Deja de adivinar con el SAT. Agenda tu sesión 1 a 1, revisamos tu caso a detalle y te llevas claridad total sobre qué hacer y cómo pagar lo justo.
+          </p>
+
+          <!-- Tarjeta destacada: Asesoría Inicial $359 MXN -->
+          <div class="mt-7 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-xl mx-auto lg:mx-0">
+            <div class="text-center sm:text-left">
+              <div class="flex items-center justify-center sm:justify-start gap-2">
+                <p class="text-sm font-bold text-white leading-tight">Asesoría Inicial 1 a 1 (1 hora)</p>
+                <span class="px-2 py-0.5 rounded-full bg-whatsapp/20 text-green-200 text-[10px] font-bold">Zoom o Meet</span>
+              </div>
+              <p class="text-xs text-blue-200 mt-0.5">Resolvemos tu situación fiscal y armamos tu plan de acción</p>
+            </div>
+            <div class="flex items-baseline gap-1 shrink-0 bg-white text-navy px-4 py-2 rounded-xl shadow-sm">
+              <span class="text-2xl font-extrabold tracking-tight">$359</span>
+              <span class="text-xs font-bold text-muted">MXN</span>
+            </div>
+          </div>
+
+          <!-- Botones principales -->
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+            <a href="#agenda" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-navy font-extrabold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+              Ver horarios disponibles
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+            <a href="https://wa.me/522297345694?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20sus%20servicios%20contables." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.922.984-1.234.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+              </svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Tarjeta interactiva con tu Personaje Real -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl text-slate-900 border border-white/20">
+            <!-- Globo de diálogo amigable -->
+            <div class="bg-slate-100 border border-slate-200/80 rounded-2xl px-4 py-3 text-center mb-4 relative">
+              <p id="mascotGreeting" class="text-xs sm:text-sm font-bold text-navy">
+                "¿Necesitas un contador? ¡Cuenta conmigo! Elige tu día y hora abajo."
+              </p>
+              <div class="w-3 h-3 bg-slate-100 border-r border-b border-slate-200/80 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+            </div>
+
+            <!-- Contenedor de la Mascota Real (mascota.png) -->
+            <div class="flex flex-col items-center">
+              <div class="relative flex items-center justify-center min-h-[208px] w-full select-none" oncontextmenu="return false;">
+                <img
+                  id="mascotImg"
+                  src="mascota.png"
+                  alt="Mascota Vera Espinosa Despacho Contable"
+                  draggable="false"
+                  oncontextmenu="return false;"
+                  class="w-48 h-48 sm:w-52 sm:h-52 object-contain animate-float select-none pointer-events-none drop-shadow-[0_14px_18px_rgba(15,33,103,0.22)]"
+                  onerror="this.classList.add('hidden'); const fb = document.getElementById('mascotFallback'); if (fb) fb.classList.remove('hidden');"
+                />
+                <!-- Respaldo discreto si mascota.png aún no está en la carpeta de GitHub -->
+                <div id="mascotFallback" class="hidden flex flex-col items-center justify-center text-center p-4">
+                  <div class="w-32 h-32 rounded-full bg-navy/10 border-2 border-dashed border-navy/30 flex items-center justify-center animate-float">
+                    <svg class="w-16 h-16 text-navy" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                      <polygon points="15,15 52,54 52,15 82,15 82,86 45,86 15,55" />
+                    </svg>
+                  </div>
+                  <p class="mt-3 text-xs font-semibold text-muted">Sube <span class="text-navy font-bold">mascota.png</span> a tu repositorio para ver tu personaje aquí.</p>
+                </div>
+              </div>
+
+              <!-- Etiqueta inferior -->
+              <div class="mt-3 w-full pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="font-bold text-navy">@vera.contable</span>
+                <span class="inline-flex items-center gap-1 text-emerald-600 font-bold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Agenda abierta
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN: QUÉ HACEMOS (TARJETAS INTERACTIVAS SIN COSTOS)
+  ========================================================= -->
+  <section id="servicios" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+          Qué hacemos
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+          ¿En qué te podemos ayudar hoy?
+        </h2>
+        <p class="text-muted mt-2 text-sm sm:text-base">
+          Toca el servicio que necesitas y te llevamos directo al calendario con el tema ya seleccionado.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Tarjeta 1 -->
+        <button type="button" onclick="selectServiceAndScroll('Asesoría 1 a 1 (Diagnóstico Fiscal)')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Asesoría 1 a 1</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            Revisamos tu Constancia de Situación Fiscal, régimen actual, deducciones y dudas puntuales en videollamada.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+
+        <!-- Tarjeta 2 -->
+        <button type="button" onclick="selectServiceAndScroll('Regularización ante el SAT')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Regularización SAT</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            ¿Declaraciones atrasadas, Opinión de Cumplimiento negativa o cartas invitación? Te ponemos al corriente sin estrés.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+
+        <!-- Tarjeta 3 -->
+        <button type="button" onclick="selectServiceAndScroll('Alta o Cambio de Régimen (RESICO / Actividad Empresarial)')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Alta / Cambio a RESICO</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            Analizamos si te conviene RESICO, Actividad Empresarial o Plataformas Tecnológicas para optimizar tus impuestos.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+
+        <!-- Tarjeta 4 -->
+        <button type="button" onclick="selectServiceAndScroll('Contabilidad Mensual (Persona Física o Moral)')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Contabilidad Mensual</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            Declaraciones mensuales, previa de impuestos, historial contable y acompañamiento constante para que te enfoques en vender.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+
+        <!-- Tarjeta 5 -->
+        <button type="button" onclick="selectServiceAndScroll('Facturación, DIOT y Estados Financieros')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Facturación y Finanzas</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            Emisión y control de CFDI 4.0, declaración informativa (DIOT) y lectura clara de tus números para tomar mejores decisiones.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+
+        <!-- Tarjeta 6 -->
+        <button type="button" onclick="selectServiceAndScroll('Nómina, Empleados y Empresas')" class="text-left group bg-white hover:bg-navy rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 group-hover:bg-white/15 text-navy group-hover:text-white flex items-center justify-center mb-4 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-navy group-hover:text-white transition-colors">Empresas y Nómina</h3>
+          <p class="mt-2 text-sm text-muted group-hover:text-blue-100 leading-relaxed transition-colors">
+            Contabilidad electrónica para Personas Morales, timbrado de nómina, registro patronal y alta de empleados.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-navy group-hover:text-blue-200">
+            Agendar este tema →
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN PRINCIPAL: CALENDARIO INTELIGENTE DE CITAS
+  ========================================================= -->
+  <section id="agenda" class="py-16 sm:py-20 bg-slate-100/80 border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+          Asesoría Inicial · 1 hora · $359 MXN
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Agenda tu Asesoría Inicial</h2>
+        <p class="text-muted mt-2 text-sm sm:text-base">Sesión de 1 hora (lunes a viernes). Elige tu hora de inicio y confirmamos todo por WhatsApp.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden grid lg:grid-cols-12">
+
+        <!-- COLUMNA IZQUIERDA: DÍAS Y HORARIOS -->
+        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-200/80">
+          <!-- Paso 1: Días -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-navy uppercase tracking-wider">1. Elige un día</h3>
+              <span id="currentMonthLabel" class="text-xs font-bold text-muted capitalize"></span>
+            </div>
+
+            <!-- Carrusel de días hábiles (Lunes a Viernes) -->
+            <div id="daysStrip" class="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar"></div>
+          </div>
+
+          <!-- Paso 2: Horarios -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-navy uppercase tracking-wider">2. Elige un horario (1 hora)</h3>
+              <span class="text-xs font-medium text-muted">Hora centro (CDMX)</span>
+            </div>
+
+            <div id="timeSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+
+            <!-- Leyenda de disponibilidad -->
+            <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Disponible
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Ocupado
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-navy"></span> Seleccionado
+              </span>
+            </div>
+          </div>
+
+          <!-- Botón alternativo de WhatsApp -->
+          <div class="mt-7 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+              <p class="text-sm font-bold text-navy">¿No te queda ningún horario?</p>
+              <p class="text-xs text-muted">Escríbenos y buscamos un espacio especial para ti.</p>
+            </div>
+            <a
+              href="https://wa.me/522297345694?text=Hola%2C%20vi%20el%20calendario%20de%20Vera%20Espinosa%20pero%20busco%20otro%20horario%20para%20mi%20Asesor%C3%ADa%20Inicial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white text-xs font-extrabold shadow-sm transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.922.984-1.234.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+              </svg>
+              Pedir otro horario
+            </a>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: PASO 3 (TUS DATOS) -->
+        <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/50 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-extrabold text-navy uppercase tracking-wider mb-4">3. Tus datos para confirmar</h3>
+
+            <!-- Resumen dinámico de la selección -->
+            <div class="mb-5 p-3.5 rounded-xl bg-navy text-white flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Espacio elegido</p>
+                <p id="selectedSummary" class="text-sm font-extrabold mt-0.5">Selecciona un día y hora</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 text-xs font-extrabold shrink-0">$359 MXN</span>
+            </div>
+
+            <!-- Formulario -->
+            <form id="bookingForm" class="space-y-4" novalidate>
+              <div>
+                <label for="clientName" class="block text-xs font-bold text-slate-700 mb-1.5">Nombre completo *</label>
+                <input
+                  id="clientName"
+                  type="text"
+                  required
+                  placeholder="Ej. Carlos Mendoza"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="clientPhone" class="block text-xs font-bold text-slate-700 mb-1.5">Tu WhatsApp / Teléfono *</label>
+                <input
+                  id="clientPhone"
+                  type="tel"
+                  required
+                  placeholder="Ej. 229 123 4567"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="clientReason" class="block text-xs font-bold text-slate-700 mb-1.5">Motivo de la asesoría *</label>
+                <select
+                  id="clientReason"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy transition-all"
+                >
+                  <option value="Asesoría 1 a 1 (Diagnóstico Fiscal)">Asesoría 1 a 1 (Diagnóstico Fiscal)</option>
+                  <option value="Regularización ante el SAT">Regularización ante el SAT</option>
+                  <option value="Alta o Cambio de Régimen (RESICO / Actividad Empresarial)">Alta o Cambio de Régimen (RESICO / Act. Empresarial)</option>
+                  <option value="Contabilidad Mensual (Persona Física o Moral)">Contabilidad Mensual (Persona Física o Moral)</option>
+                  <option value="Facturación, DIOT y Estados Financieros">Facturación, DIOT y Estados Financieros</option>
+                  <option value="Nómina, Empleados y Empresas">Nómina, Empleados y Empresas</option>
+                  <option value="OTRA">Otra (especificar)</option>
+                </select>
+              </div>
+
+              <!-- Campo libre si elige "Otra" -->
+              <div id="otherReasonWrapper" class="hidden">
+                <label for="otherReasonInput" class="block text-xs font-bold text-slate-700 mb-1.5">Cuéntanos brevemente el motivo *</label>
+                <input
+                  id="otherReasonInput"
+                  type="text"
+                  placeholder="Ej. Quiero abrir un negocio de comercio electrónico..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy transition-all"
+                />
+              </div>
+
+              <!-- Dudas específicas (opcional) -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="clientDoubts" class="block text-xs font-bold text-slate-700">Dudas específicas</label>
+                  <span class="text-[11px] font-medium text-muted">Opcional</span>
+                </div>
+                <textarea
+                  id="clientDoubts"
+                  rows="3"
+                  placeholder="Si tienes alguna duda puntual (ej. régimen, facturas, multas o negocio nuevo), escríbela aquí para decirte qué requisitos tener listos."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Mensaje de error/estado en línea (sin alert) -->
+              <div id="formFeedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold"></div>
+
+              <!-- Botón enviar -->
+              <button
+                id="submitBtn"
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navyDark text-white font-extrabold text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                <span id="submitBtnText">Confirmar y abrir WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Caja de confirmación post-envío -->
+            <div id="successBox" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <p class="text-sm font-extrabold">¡Solicitud registrada con éxito!</p>
+              <p class="text-xs mt-1 text-emerald-800">Si WhatsApp no se abrió automáticamente, toca el botón de abajo para enviarnos tu confirmación:</p>
+              <a id="manualWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white text-xs font-extrabold transition-colors">
+                Abrir WhatsApp ahora
+              </a>
+            </div>
+          </div>
+
+          <p class="mt-5 text-[11px] text-muted text-center">
+            No solicitamos contraseñas del SAT ni archivos confidenciales en este formulario.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN: MINI-CALCULADORA FISCAL (IVA + RESICO)
+  ========================================================= -->
+  <section id="calculadora" class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+          Herramienta gratuita
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Calculadora Fiscal Rápida</h2>
+        <p class="text-muted mt-2 text-sm sm:text-base">Calcula IVA al instante o estima tu ISR mensual aproximado en RESICO (Personas Físicas).</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 p-6 sm:p-8">
+        <!-- Pestañas -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" id="tabIvaBtn" onclick="switchCalcTab('iva')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white shadow-sm transition-all">
+            Calculadora de IVA (16%)
+          </button>
+          <button type="button" id="tabResicoBtn" onclick="switchCalcTab('resico')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy transition-all">
+            Estimador ISR RESICO
+          </button>
+        </div>
+
+        <!-- Panel IVA -->
+        <div id="panelIva">
+          <div class="grid sm:grid-cols-2 gap-4 items-end">
+            <div>
+              <label for="ivaAmount" class="block text-xs font-bold text-slate-700 mb-1.5">Monto en MXN</label>
+              <input
+                id="ivaAmount"
+                type="number"
+                min="0"
+                step="any"
+                placeholder="Ej. 10000"
+                oninput="calculateIVA()"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-base font-bold text-navy focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="ivaModeAdd" onclick="setIvaMode('add')" class="py-3 px-3 rounded-xl text-xs font-extrabold bg-navy text-white transition-all">
+                + Agregar IVA
+              </button>
+              <button type="button" id="ivaModeRemove" onclick="setIvaMode('remove')" class="py-3 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                Desglosar IVA
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[11px] font-bold text-muted uppercase">Subtotal</p>
+              <p id="ivaSubtotal" class="text-base sm:text-xl font-extrabold text-navy mt-1">$0.00</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[11px] font-bold text-muted uppercase">IVA (16%)</p>
+              <p id="ivaTax" class="text-base sm:text-xl font-extrabold text-blue-700 mt-1">$0.00</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-navy text-white">
+              <p class="text-[11px] font-bold text-blue-200 uppercase">Total</p>
+              <p id="ivaTotal" class="text-base sm:text-xl font-extrabold mt-1">$0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel RESICO -->
+        <div id="panelResico" class="hidden">
+          <div>
+            <label for="resicoIncome" class="block text-xs font-bold text-slate-700 mb-1.5">Ingresos mensuales cobrados (sin IVA, en MXN)</label>
+            <input
+              id="resicoIncome"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Ej. 45000"
+              oninput="calculateRESICO()"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-base font-bold text-navy focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy"
+            />
+          </div>
+
+          <div class="mt-6 grid grid-cols-2 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[11px] font-bold text-muted uppercase">Tasa aplicable RESICO</p>
+              <p id="resicoRate" class="text-lg sm:text-2xl font-extrabold text-navy mt-1">1.00%</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-navy text-white">
+              <p class="text-[11px] font-bold text-blue-200 uppercase">ISR Estimado</p>
+              <p id="resicoTax" class="text-lg sm:text-2xl font-extrabold mt-1">$0.00</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-[11px] text-muted text-center">
+            *Cálculo orientativo conforme a tasas mensuales de RESICO Personas Físicas (1.0% a 2.5%). No sustituye una asesoría personalizada ni contempla retenciones de 1.25% a Personas Morales.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN: PREGUNTAS FRECUENTES
+  ========================================================= -->
+  <section id="dudas" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+          Preguntas frecuentes
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Resolvemos tus dudas</h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm sm:text-base font-extrabold text-navy">¿Cuánto dura y cómo es la Asesoría Inicial?</span>
+            <svg class="faq-icon w-5 h-5 text-navy shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-muted leading-relaxed">
+              Tiene una duración de <strong>1 hora completa</strong> por videollamada (Zoom o Google Meet) y un costo de <strong>$359 MXN</strong>. Revisamos tu caso real y te damos soluciones claras paso a paso.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm sm:text-base font-extrabold text-navy">¿Atienden en todo México?</span>
+            <svg class="faq-icon w-5 h-5 text-navy shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-muted leading-relaxed">
+              ¡Sí! Aunque estamos en Veracruz, atendemos a emprendedores, profesionistas y empresas de toda la República Mexicana de forma 100% digital.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm sm:text-base font-extrabold text-navy">¿Qué necesito tener listo para mi sesión?</span>
+            <svg class="faq-icon w-5 h-5 text-navy shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-muted leading-relaxed">
+              Cuando confirmemos por WhatsApp te indicaremos exactamente qué documentos conviene tener a la mano (por ejemplo, tu Constancia de Situación Fiscal u Opinión de Cumplimiento) según las dudas específicas que nos compartas.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+            <span class="text-sm sm:text-base font-extrabold text-navy">¿Cómo se realiza el pago y la confirmación?</span>
+            <svg class="faq-icon w-5 h-5 text-navy shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-muted leading-relaxed">
+              Al enviar tu solicitud por el calendario, te confirmamos disponibilidad por WhatsApp y te compartimos los datos de transferencia para apartar tu lugar y enviarte el enlace de la reunión.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PIE DE PÁGINA (FOOTER)
+  ========================================================= -->
+  <footer class="bg-navyDark text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
+          <svg class="w-6 h-6 text-navy" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <polygon points="15,15 52,54 52,15 82,15 82,86 45,86 15,55" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-extrabold text-base leading-tight">Vera Espinosa</p>
+          <p class="text-xs text-blue-200">Despacho contable · Asesorías, Contabilidad, Finanzas y Negocios</p>
+        </div>
+      </div>
+
+      <div class="text-center md:text-right text-xs text-blue-200 space-y-1">
+        <p>WhatsApp: <a href="https://wa.me/522297345694" target="_blank" rel="noopener noreferrer" class="text-white font-bold hover:underline">229 734 5694</a></p>
+        <p>Correo: <a href="mailto:contableveraespinosa@gmail.com" class="text-white font-bold hover:underline">contableveraespinosa@gmail.com</a></p>
+        <p class="pt-1 text-blue-300/80">© <span id="currentYear"></span> Vera Espinosa Despacho Contable. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+  ========================================================= -->
+  <a
+    href="https://wa.me/522297345694?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20Asesor%C3%ADa%20Inicial%20con%20Vera%20Espinosa."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsappDark text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.922.984-1.234.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================
+       LÓGICA DE LA PÁGINA (CALENDARIO + SHEETS + WHATSAPP + CALC)
+  ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // CONFIGURACIÓN PRINCIPAL (PEGA AQUÍ TU URL DE APPS SCRIPT)
+    // -----------------------------------------------------------
+    const WHATSAPP_NUMBER = '522297345694';
+    const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbwef_7_YeldykD9bt1g3PW87okZ-VhIbkOLxNp9FjFlLW1GackB5-VmndTeR466ZB4D/exec;
+
+    // Horarios reales disponibles (Lunes a Viernes · sesiones de 1 hora)
+    const BASE_SLOTS = [
+      '9:00 AM',
+      '10:00 AM',
+      '2:00 PM',
+      '3:00 PM',
+      '7:00 PM',
+      '8:00 PM',
+      '9:00 PM'
+    ];
+
+    let availableDates = [];
+    let selectedDateObj = null;
+    let selectedTime = null;
+    let ivaMode = 'add';
+
+    // Respaldo seguro para la mascota si la imagen falló antes de que el DOM terminara de cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      const mascotImg = document.getElementById('mascotImg');
+      const mascotFallback = document.getElementById('mascotFallback');
+      if (mascotImg && mascotFallback && (mascotImg.classList.contains('hidden') || (mascotImg.complete && mascotImg.naturalWidth === 0))) {
+        mascotImg.classList.add('hidden');
+        mascotFallback.classList.remove('hidden');
+      }
+
+      initCalendar();
+      setupFormListeners();
+    });
+
+    // -----------------------------------------------------------
+    // 1. CALENDARIO DETERMINÍSTICO (LUN-VIE) CON EFECTO DE ESCASEZ
+    // -----------------------------------------------------------
+    function getAvailableSlotsForDate(dateKey) {
+      let hash = 0;
+      for (let i = 0; i < dateKey.length; i++) {
+        hash = ((hash << 5) - hash) + dateKey.charCodeAt(i);
+        hash |= 0;
+      }
+      const absHash = Math.abs(hash);
+      // Deja 2 o 3 horarios disponibles al azar (consistente por fecha)
+      const numAvailable = (absHash % 2 === 0) ? 2 : 3;
+      const openIndices = new Set();
+
+      let seed = absHash;
+      while (openIndices.size < numAvailable) {
+        openIndices.add(seed % BASE_SLOTS.length);
+        seed = Math.floor(seed / 3) + 7;
+      }
+      return openIndices;
+    }
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function initCalendar() {
+      const daysStrip = document.getElementById('daysStrip');
+      daysStrip.innerHTML = '';
+      availableDates = [];
+
+      const today = new Date();
+      const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      // Empezar a partir de mañana si ya pasó de las 8:00 PM
+      if (today.getHours() >= 20) {
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const fullDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+      // Generar los próximos 12 días hábiles (saltando sábado=6 y domingo=0)
+      while (availableDates.length < 12) {
+        const dow = cursor.getDay();
+        if (dow !== 0 && dow !== 6) {
+          const dateCopy = new Date(cursor.getTime());
+          const dateKey = formatDateKey(dateCopy);
+          availableDates.push({
+            date: dateCopy,
+            key: dateKey,
+            shortDay: dayNames[dow],
+            fullDay: fullDayNames[dow],
+            dayNum: dateCopy.getDate(),
+            monthName: monthNames[dateCopy.getMonth()],
+            label: `${fullDayNames[dow]} ${dateCopy.getDate()} de ${monthNames[dateCopy.getMonth()]}`
+          });
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      availableDates.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = index;
+        btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center';
+        btn.innerHTML = `
+          <span class="text-[11px] font-bold uppercase tracking-wide opacity-80">${item.shortDay}</span>
+          <span class="text-lg font-extrabold leading-tight mt-0.5">${item.dayNum}</span>
+          <span class="text-[10px] font-semibold opacity-75 capitalize">${item.monthName.slice(0, 3)}</span>
+        `;
+        btn.addEventListener('click', () => selectDate(index));
+        daysStrip.appendChild(btn);
+      });
+
+      // Seleccionar el primer día hábil por defecto
+      selectDate(0);
+    }
+
+    function selectDate(index) {
+      selectedDateObj = availableDates[index];
+      selectedTime = null;
+
+      // Actualizar mes en cabecera
+      document.getElementById('currentMonthLabel').textContent = `${selectedDateObj.monthName} ${selectedDateObj.date.getFullYear()}`;
+
+      // Estilos activos de botones de día
+      document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-navy bg-navy text-white shadow-md text-center transition-all flex flex-col items-center justify-center scale-[1.03]';
+        } else {
+          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-slate-200 bg-white hover:border-navy/40 text-slate-700 text-center transition-all flex flex-col items-center justify-center';
+        }
+      });
+
+      renderTimeSlots();
+      updateSummary();
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('timeSlotsGrid');
+      grid.innerHTML = '';
+      const openSet = getAvailableSlotsForDate(selectedDateObj.key);
+
+      BASE_SLOTS.forEach((slot, idx) => {
+        const isAvailable = openSet.has(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        if (!isAvailable) {
+          btn.disabled = true;
+          btn.className = 'py-3 px-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed flex flex-col items-center justify-center';
+          btn.innerHTML = `
+            <span class="line-through">${slot}</span>
+            <span class="text-[10px] font-semibold mt-0.5">Ocupado</span>
+          `;
+        } else {
+          const isSelected = selectedTime === slot;
+          btn.className = isSelected
+            ? 'slot-btn py-3 px-3 rounded-xl border-2 border-navy bg-navy text-white text-xs font-extrabold shadow-md transition-all flex flex-col items-center justify-center'
+            : 'slot-btn py-3 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 hover:border-emerald-400 text-navy text-xs font-extrabold transition-all flex flex-col items-center justify-center';
+          btn.innerHTML = `
+            <span>${slot}</span>
+            <span class="text-[10px] font-bold mt-0.5 ${isSelected ? 'text-blue-200' : 'text-emerald-700'}">
+              ${isSelected ? 'Seleccionado' : 'Disponible'}
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedTime = slot;
+            renderTimeSlots();
+            updateSummary();
+          });
+        }
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const summaryEl = document.getElementById('selectedSummary');
+      if (selectedDateObj && selectedTime) {
+        summaryEl.textContent = `${selectedDateObj.label} · ${selectedTime}`;
+      } else if (selectedDateObj) {
+        summaryEl.textContent = `${selectedDateObj.label} · Elige una hora`;
+      } else {
+        summaryEl.textContent = 'Selecciona un día y hora';
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 2. PRE-SELECCIÓN DESDE LAS TARJETAS DE SERVICIOS
+    // -----------------------------------------------------------
+    function selectServiceAndScroll(serviceValue) {
+      const select = document.getElementById('clientReason');
+      select.value = serviceValue;
+      toggleOtherReason();
+      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleOtherReason() {
+      const select = document.getElementById('clientReason');
+      const wrapper = document.getElementById('otherReasonWrapper');
+      const input = document.getElementById('otherReasonInput');
+      if (select.value === 'OTRA') {
+        wrapper.classList.remove('hidden');
+        input.required = true;
+      } else {
+        wrapper.classList.add('hidden');
+        input.required = false;
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 3. ENVÍO HÍBRIDO: GOOGLE SHEETS + WHATSAPP
+    // -----------------------------------------------------------
+    function showFormFeedback(message, isError = true) {
+      const box = document.getElementById('formFeedback');
+      box.textContent = message;
+      box.className = isError
+        ? 'rounded-xl px-3.5 py-2.5 text-xs font-bold bg-red-50 border border-red-200 text-red-700'
+        : 'rounded-xl px-3.5 py-2.5 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700';
+      box.classList.remove('hidden');
+    }
+
+    function setupFormListeners() {
+      document.getElementById('clientReason').addEventListener('change', toggleOtherReason);
+
+      document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById('formFeedback');
+        feedback.classList.add('hidden');
+
+        if (!selectedDateObj || !selectedTime) {
+          showFormFeedback('Por favor elige un día y un horario disponible en el calendario.');
+          return;
+        }
+
+        const nombre = document.getElementById('clientName').value.trim();
+        const telefono = document.getElementById('clientPhone').value.trim();
+        const reasonSelect = document.getElementById('clientReason').value;
+        const otherReason = document.getElementById('otherReasonInput').value.trim();
+        const dudas = document.getElementById('clientDoubts').value.trim();
+
+        if (!nombre) {
+          showFormFeedback('Por favor escribe tu nombre completo.');
+          return;
+        }
+        if (!telefono) {
+          showFormFeedback('Por favor escribe tu número de WhatsApp o teléfono.');
+          return;
+        }
+        if (reasonSelect === 'OTRA' && !otherReason) {
+          showFormFeedback('Por favor especifica brevemente el motivo de tu asesoría.');
+          return;
+        }
+
+        const motivoFinal = reasonSelect === 'OTRA' ? `Otra: ${otherReason}` : reasonSelect;
+        const dudasFinal = dudas || 'Ninguna';
+
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Guardando solicitud...';
+
+        const payload = {
+          nombre,
+          telefono,
+          fecha: selectedDateObj.label,
+          hora: selectedTime,
+          motivo: motivoFinal,
+          dudas: dudasFinal
+        };
+
+        // 1) Enviar a Google Sheets + Correo (si ya se pegó la URL)
+        if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('http')) {
+          try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            // Si falla la red hacia Apps Script, no bloqueamos el envío por WhatsApp
+            console.error('Error enviando a Google Sheets:', err);
+          }
+        }
+
+        // 2) Construir mensaje de WhatsApp
+        let waText =
+          `¡Hola! Quiero agendar mi *Asesoría Inicial ($359 MXN · 1 hora)* en Vera Espinosa Despacho Contable.\n\n` +
+          `👤 *Nombre:* ${nombre}\n` +
+          `📱 *Teléfono:* ${telefono}\n` +
+          `📅 *Fecha:* ${selectedDateObj.label}\n` +
+          `⏰ *Hora:* ${selectedTime}\n` +
+          `📌 *Motivo:* ${motivoFinal}`;
+
+        if (dudas) {
+          waText += `\n💬 *Dudas específicas:* ${dudas}`;
+        }
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+        // Mostrar confirmación y abrir WhatsApp
+        document.getElementById('manualWhatsappLink').href = waUrl;
+        document.getElementById('successBox').classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Confirmar y abrir WhatsApp';
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    // -----------------------------------------------------------
+    // 4. MINI-CALCULADORA FISCAL (IVA + RESICO)
+    // -----------------------------------------------------------
+    function formatMXN(num) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 2
+      }).format(isNaN(num) ? 0 : num);
+    }
+
+    function switchCalcTab(tab) {
+      const isIva = tab === 'iva';
+      document.getElementById('panelIva').classList.toggle('hidden', !isIva);
+      document.getElementById('panelResico').classList.toggle('hidden', isIva);
+
+      document.getElementById('tabIvaBtn').className = isIva
+        ? 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white shadow-sm transition-all'
+        : 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy transition-all';
+
+      document.getElementById('tabResicoBtn').className = !isIva
+        ? 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-navy text-white shadow-sm transition-all'
+        : 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy transition-all';
+    }
+
+    function setIvaMode(mode) {
+      ivaMode = mode;
+      document.getElementById('ivaModeAdd').className = mode === 'add'
+        ? 'py-3 px-3 rounded-xl text-xs font-extrabold bg-navy text-white transition-all'
+        : 'py-3 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+      document.getElementById('ivaModeRemove').className = mode === 'remove'
+        ? 'py-3 px-3 rounded-xl text-xs font-extrabold bg-navy text-white transition-all'
+        : 'py-3 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+      calculateIVA();
+    }
+
+    function calculateIVA() {
+      const val = parseFloat(document.getElementById('ivaAmount').value) || 0;
+      let subtotal = 0, iva = 0, total = 0;
+      if (ivaMode === 'add') {
+        subtotal = val;
+        iva = val * 0.16;
+        total = subtotal + iva;
+      } else {
+        total = val;
+        subtotal = val / 1.16;
+        iva = total - subtotal;
+      }
+      document.getElementById('ivaSubtotal').textContent = formatMXN(subtotal);
+      document.getElementById('ivaTax').textContent = formatMXN(iva);
+      document.getElementById('ivaTotal').textContent = formatMXN(total);
+    }
+
+    function calculateRESICO() {
+      const income = parseFloat(document.getElementById('resicoIncome').value) || 0;
+      let rate = 0.01;
+      if (income <= 25000) rate = 0.01;
+      else if (income <= 50000) rate = 0.011;
+      else if (income <= 83333.33) rate = 0.015;
+      else if (income <= 208333.33) rate = 0.02;
+      else rate = 0.025;
+
+      const tax = income * rate;
+      document.getElementById('resicoRate').textContent = `${(rate * 100).toFixed(2)}%`;
+      document.getElementById('resicoTax').textContent = formatMXN(tax);
+    }
+
+    // -----------------------------------------------------------
+    // 5. ACORDEÓN DE PREGUNTAS FRECUENTES
+    // -----------------------------------------------------------
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
