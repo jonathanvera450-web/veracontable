@@ -65,9 +65,14 @@
     .faq-item.open .faq-icon {
       transform: rotate(180deg);
     }
+
+    /* Evita scroll horizontal sin romper el desplazamiento ni sticky en iOS/Android */
+    html, body {
+      overflow-x: clip;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-navy selection:text-white">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-navy selection:text-white">
 
   <!-- =========================================================
        BARRA DE NAVEGACIÓN
@@ -217,7 +222,7 @@
   <!-- =========================================================
        SECCIÓN: QUÉ HACEMOS (TARJETAS INTERACTIVAS SIN COSTOS)
   ========================================================= -->
-  <section id="servicios" class="py-16 sm:py-20">
+  <section id="servicios" class="py-16 sm:py-20 scroll-mt-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -333,6 +338,17 @@
 
   <!-- =========================================================
        SECCIÓN PRINCIPAL: CALENDARIO INTELIGENTE DE CITAS
+  ========================================================= -->
+  <section id="agenda" class="py-16 sm:py-20 bg-slate-100/80 border-y border-slate-200/80 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
+          Asesoría Inicial · 1 hora · $359 MXN
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">Agenda tu Asesoría Inicial</h2>
+        <p class="text-muted mt-2 text-sm sm:text-base">Sesión de 1 hora (lunes a viernes). Elige tu hora de inicio y confirmamos todo por WhatsApp.</p>
+      </div>
+
       <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
         <!-- COLUMNA IZQUIERDA: DÍAS Y HORARIOS -->
@@ -520,7 +536,7 @@
   <!-- =========================================================
        SECCIÓN: MINI-CALCULADORA FISCAL (IVA + RESICO)
   ========================================================= -->
-  <section id="calculadora" class="py-16 sm:py-20">
+  <section id="calculadora" class="py-16 sm:py-20 scroll-mt-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -619,7 +635,7 @@
   <!-- =========================================================
        SECCIÓN: PREGUNTAS FRECUENTES
   ========================================================= -->
-  <section id="dudas" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200/80">
+  <section id="dudas" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200/80 scroll-mt-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
         <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -773,6 +789,7 @@
 
         initCalendar();
         setupFormListeners();
+        setupSmoothScrollLinks();
       } catch (err) {
         console.error('Error al inicializar la página:', err);
       }
@@ -785,176 +802,38 @@
     }
 
     // -----------------------------------------------------------
-    // 1. CALENDARIO DETERMINÍSTICO (LUN-VIE) CON EFECTO DE ESCASEZ
+    // 2. NAVEGACIÓN SUAVE (MÓVIL + ESCRITORIO) Y SERVICIOS
     // -----------------------------------------------------------
-    function getAvailableSlotsForDate(dateKey) {
-      let hash = 2166136261;
-      for (let i = 0; i < dateKey.length; i++) {
-        hash ^= dateKey.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      let seed = hash >>> 0;
-      // Deja 2 o 3 horarios disponibles al azar (consistente por fecha)
-      const numAvailable = (seed % 2 === 0) ? 2 : 3;
-
-      // Mezcla determinística (Fisher-Yates) de los índices: imposible que se cicle
-      const indices = BASE_SLOTS.map((_, i) => i);
-      for (let i = indices.length - 1; i > 0; i--) {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        const j = seed % (i + 1);
-        const temp = indices[i];
-        indices[i] = indices[j];
-        indices[j] = temp;
-      }
-
-      return new Set(indices.slice(0, numAvailable));
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const header = document.querySelector('header');
+      const headerOffset = header ? header.offsetHeight + 12 : 80;
+      const targetY = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }
 
-    function formatDateKey(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function initCalendar() {
-      const daysStrip = document.getElementById('daysStrip');
-      daysStrip.innerHTML = '';
-      availableDates = [];
-
-      const today = new Date();
-      const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      // Empezar a partir de mañana si ya pasó de las 8:00 PM
-      if (today.getHours() >= 20) {
-        cursor.setDate(cursor.getDate() + 1);
-      }
-
-      const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-      const fullDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-
-      // Generar los próximos 12 días hábiles (saltando sábado=6 y domingo=0)
-      while (availableDates.length < 12) {
-        const dow = cursor.getDay();
-        if (dow !== 0 && dow !== 6) {
-          const dateCopy = new Date(cursor.getTime());
-          const dateKey = formatDateKey(dateCopy);
-          availableDates.push({
-            date: dateCopy,
-            key: dateKey,
-            shortDay: dayNames[dow],
-            fullDay: fullDayNames[dow],
-            dayNum: dateCopy.getDate(),
-            monthName: monthNames[dateCopy.getMonth()],
-            label: `${fullDayNames[dow]} ${dateCopy.getDate()} de ${monthNames[dateCopy.getMonth()]}`
-          });
-        }
-        cursor.setDate(cursor.getDate() + 1);
-      }
-
-      availableDates.forEach((item, index) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.index = index;
-        btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center';
-        btn.innerHTML = `
-          <span class="text-[11px] font-bold uppercase tracking-wide opacity-80">${item.shortDay}</span>
-          <span class="text-lg font-extrabold leading-tight mt-0.5">${item.dayNum}</span>
-          <span class="text-[10px] font-semibold opacity-75 capitalize">${item.monthName.slice(0, 3)}</span>
-        `;
-        btn.addEventListener('click', () => selectDate(index));
-        daysStrip.appendChild(btn);
-      });
-
-      // Seleccionar el primer día hábil por defecto
-      selectDate(0);
-    }
-
-    function scrollDays(direction) {
-      const strip = document.getElementById('daysStrip');
-      if (strip) {
-        strip.scrollBy({ left: direction * 220, behavior: 'smooth' });
-      }
-    }
-
-    function selectDate(index) {
-      selectedDateObj = availableDates[index];
-      selectedTime = null;
-
-      // Actualizar mes en cabecera
-      document.getElementById('currentMonthLabel').textContent = `${selectedDateObj.monthName} ${selectedDateObj.date.getFullYear()}`;
-
-      // Estilos activos de botones de día
-      document.querySelectorAll('.day-btn').forEach((btn, idx) => {
-        if (idx === index) {
-          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-navy bg-navy text-white shadow-md text-center transition-all flex flex-col items-center justify-center scale-[1.03]';
-        } else {
-          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-slate-200 bg-white hover:border-navy/40 text-slate-700 text-center transition-all flex flex-col items-center justify-center';
-        }
-      });
-
-      renderTimeSlots();
-      updateSummary();
-    }
-
-    function renderTimeSlots() {
-      const grid = document.getElementById('timeSlotsGrid');
-      grid.innerHTML = '';
-      const openSet = getAvailableSlotsForDate(selectedDateObj.key);
-
-      BASE_SLOTS.forEach((slot, idx) => {
-        const isAvailable = openSet.has(idx);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-
-        if (!isAvailable) {
-          btn.disabled = true;
-          btn.className = 'py-3 px-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed flex flex-col items-center justify-center';
-          btn.innerHTML = `
-            <span class="line-through">${slot}</span>
-            <span class="text-[10px] font-semibold mt-0.5">Ocupado</span>
-          `;
-        } else {
-          const isSelected = selectedTime === slot;
-          btn.className = isSelected
-            ? 'slot-btn py-3 px-3 rounded-xl border-2 border-navy bg-navy text-white text-xs font-extrabold shadow-md transition-all flex flex-col items-center justify-center'
-            : 'slot-btn py-3 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 hover:border-emerald-400 text-navy text-xs font-extrabold transition-all flex flex-col items-center justify-center';
-          btn.innerHTML = `
-            <span>${slot}</span>
-            <span class="text-[10px] font-bold mt-0.5 ${isSelected ? 'text-blue-200' : 'text-emerald-700'}">
-              ${isSelected ? 'Seleccionado' : 'Disponible'}
-            </span>
-          `;
-          btn.addEventListener('click', () => {
-            selectedTime = slot;
-            renderTimeSlots();
-            updateSummary();
-          });
-        }
-
-        grid.appendChild(btn);
+    function setupSmoothScrollLinks() {
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const targetId = href.slice(1);
+          if (document.getElementById(targetId)) {
+            e.preventDefault();
+            scrollToSection(targetId);
+          }
+        });
       });
     }
 
-    function updateSummary() {
-      const summaryEl = document.getElementById('selectedSummary');
-      if (selectedDateObj && selectedTime) {
-        summaryEl.textContent = `${selectedDateObj.label} · ${selectedTime}`;
-      } else if (selectedDateObj) {
-        summaryEl.textContent = `${selectedDateObj.label} · Elige una hora`;
-      } else {
-        summaryEl.textContent = 'Selecciona un día y hora';
-      }
-    }
-
-    // -----------------------------------------------------------
-    // 2. PRE-SELECCIÓN DESDE LAS TARJETAS DE SERVICIOS
-    // -----------------------------------------------------------
     function selectServiceAndScroll(serviceValue) {
       const select = document.getElementById('clientReason');
-      select.value = serviceValue;
-      toggleOtherReason();
-      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+      if (select) {
+        select.value = serviceValue;
+        toggleOtherReason();
+      }
+      scrollToSection('agenda');
     }
 
     function toggleOtherReason() {
