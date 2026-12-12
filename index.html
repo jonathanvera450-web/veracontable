@@ -130,7 +130,7 @@
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
-            Tu éxito empieza con <span class="text-blue-200">buenas cuentas.</span>
+            Tu éxito empieza con <span class="text-blue-200">Contigo.</span>
           </h1>
 
           <p class="mt-4 text-blue-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -799,6 +799,172 @@
       document.addEventListener('DOMContentLoaded', initPage);
     } else {
       initPage();
+    }
+
+    // -----------------------------------------------------------
+    // 1. CALENDARIO DETERMINÍSTICO (LUN-VIE) CON EFECTO DE ESCASEZ
+    // -----------------------------------------------------------
+    function getAvailableSlotsForDate(dateKey) {
+      let hash = 2166136261;
+      for (let i = 0; i < dateKey.length; i++) {
+        hash ^= dateKey.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      let seed = Math.abs(hash) || 1337;
+
+      // Mezcla finita (Fisher-Yates): nunca puede ciclarse
+      const indices = BASE_SLOTS.map((_, idx) => idx);
+      for (let i = indices.length - 1; i > 0; i--) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+
+      // Deja 2 o 3 horarios disponibles al azar (consistente por fecha)
+      const numAvailable = (seed % 2 === 0) ? 2 : 3;
+      return new Set(indices.slice(0, numAvailable));
+    }
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function scrollDays(direction) {
+      const strip = document.getElementById('daysStrip');
+      if (!strip) return;
+      strip.scrollBy({ left: direction * 220, behavior: 'smooth' });
+    }
+
+    function initCalendar() {
+      const daysStrip = document.getElementById('daysStrip');
+      if (!daysStrip) return;
+      daysStrip.innerHTML = '';
+      availableDates = [];
+
+      const today = new Date();
+      const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      // Empezar a partir de mañana si ya pasó de las 8:00 PM
+      if (today.getHours() >= 20) {
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const fullDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const monthNames = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+      // Generar los próximos 12 días hábiles (saltando sábado=6 y domingo=0)
+      while (availableDates.length < 12) {
+        const dow = cursor.getDay();
+        if (dow !== 0 && dow !== 6) {
+          const dateCopy = new Date(cursor.getTime());
+          const dateKey = formatDateKey(dateCopy);
+          availableDates.push({
+            date: dateCopy,
+            key: dateKey,
+            shortDay: dayNames[dow],
+            fullDay: fullDayNames[dow],
+            dayNum: dateCopy.getDate(),
+            monthName: monthNames[dateCopy.getMonth()],
+            label: `${fullDayNames[dow]} ${dateCopy.getDate()} de ${monthNames[dateCopy.getMonth()]}`
+          });
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      availableDates.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = index;
+        btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center';
+        btn.innerHTML = `
+          <span class="text-[11px] font-bold uppercase tracking-wide opacity-80">${item.shortDay}</span>
+          <span class="text-lg font-extrabold leading-tight mt-0.5">${item.dayNum}</span>
+          <span class="text-[10px] font-semibold opacity-75 capitalize">${item.monthName.slice(0, 3)}</span>
+        `;
+        btn.addEventListener('click', () => selectDate(index));
+        daysStrip.appendChild(btn);
+      });
+
+      // Seleccionar el primer día hábil por defecto
+      selectDate(0);
+    }
+
+    function selectDate(index) {
+      selectedDateObj = availableDates[index];
+      selectedTime = null;
+
+      // Actualizar mes en cabecera
+      const monthLabel = document.getElementById('currentMonthLabel');
+      if (monthLabel) {
+        monthLabel.textContent = `${selectedDateObj.monthName} ${selectedDateObj.date.getFullYear()}`;
+      }
+
+      // Estilos activos de botones de día
+      document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-navy bg-navy text-white shadow-md text-center transition-all flex flex-col items-center justify-center scale-[1.03]';
+        } else {
+          btn.className = 'day-btn shrink-0 w-16 py-3 rounded-2xl border border-slate-200 bg-white hover:border-navy/40 text-slate-700 text-center transition-all flex flex-col items-center justify-center';
+        }
+      });
+
+      renderTimeSlots();
+      updateSummary();
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('timeSlotsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const openSet = getAvailableSlotsForDate(selectedDateObj.key);
+
+      BASE_SLOTS.forEach((slot, idx) => {
+        const isAvailable = openSet.has(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        if (!isAvailable) {
+          btn.disabled = true;
+          btn.className = 'py-3 px-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed flex flex-col items-center justify-center';
+          btn.innerHTML = `
+            <span class="line-through">${slot}</span>
+            <span class="text-[10px] font-semibold mt-0.5">Ocupado</span>
+          `;
+        } else {
+          const isSelected = selectedTime === slot;
+          btn.className = isSelected
+            ? 'slot-btn py-3 px-3 rounded-xl border-2 border-navy bg-navy text-white text-xs font-extrabold shadow-md transition-all flex flex-col items-center justify-center'
+            : 'slot-btn py-3 px-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/80 hover:border-emerald-400 text-navy text-xs font-extrabold transition-all flex flex-col items-center justify-center';
+          btn.innerHTML = `
+            <span>${slot}</span>
+            <span class="text-[10px] font-bold mt-0.5 ${isSelected ? 'text-blue-200' : 'text-emerald-700'}">
+              ${isSelected ? 'Seleccionado' : 'Disponible'}
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedTime = slot;
+            renderTimeSlots();
+            updateSummary();
+          });
+        }
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const summaryEl = document.getElementById('selectedSummary');
+      if (!summaryEl) return;
+      if (selectedDateObj && selectedTime) {
+        summaryEl.textContent = `${selectedDateObj.label} · ${selectedTime}`;
+      } else if (selectedDateObj) {
+        summaryEl.textContent = `${selectedDateObj.label} · Elige una hora`;
+      } else {
+        summaryEl.textContent = 'Selecciona un día y hora';
+      }
     }
 
     // -----------------------------------------------------------
