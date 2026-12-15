@@ -823,14 +823,14 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Imagen de la promoción (promo.png o promo.jpg) -->
+        <!-- Columna derecha: Imagen de la promoción (promo.PNG, promo.png o promo.jpg) -->
         <div class="md:col-span-5 h-48 sm:h-56 md:h-full min-h-[200px] relative bg-white/5 flex items-center justify-center overflow-hidden">
           <img
             id="promoImg"
-            src="promo.png"
+            src="promo.PNG"
             alt="Promo de Diciembre - 25% de descuento en tu primera asesoría"
             class="w-full h-full object-cover"
-            onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg = '1'; this.src = 'promo.jpg'; } else { this.classList.add('hidden'); const fb = document.getElementById('promoFallback'); if (fb) fb.classList.remove('hidden'); }"
+            onerror="const list=['promo.png','promo.jpg','promo.JPG']; const i=Number(this.dataset.fb||0); if(i<list.length){this.dataset.fb=i+1; this.src=list[i];} else {this.classList.add('hidden'); const fb=document.getElementById('promoFallback'); if(fb) fb.classList.remove('hidden');}"
           />
           <!-- Respaldo visual elegante si aún no se sube la foto -->
           <div id="promoFallback" class="hidden flex flex-col items-center justify-center text-center p-6">
